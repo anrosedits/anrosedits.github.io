@@ -769,4 +769,80 @@ document.getElementById("recoveryForm")
     event.preventDefault();
 
     const message = document.getElementById("recoveryMessage");
-    const
+    const newPassword = document.getElementById("newPassword").value;
+    clearMessage(message);
+
+    const { error } = await supabaseClient.auth.updateUser({
+      password: newPassword
+    });
+
+    if (error) {
+      showMessage(message, error.message, "error");
+    } else {
+      showMessage(message, "Password updated successfully!", "success");
+    }
+  });
+
+/* =====================================
+   LOGOUT
+===================================== */
+
+function showLoggedOut() {
+  profilePanel.classList.add("hidden");
+  recoveryPanel.classList.add("hidden");
+  authPanel.classList.remove("hidden");
+}
+
+logoutBtn.addEventListener("click", async () => {
+  if (currentUser) {
+    await recordEvent(currentUser.id, "logout");
+  }
+
+  const { error } = await supabaseClient.auth.signOut();
+
+  if (error) {
+    showMessage(
+      document.getElementById("profileMessage"),
+      error.message,
+      "error"
+    );
+    return;
+  }
+
+  currentUser = null;
+  authForm.reset();
+  setMode("login");
+  showLoggedOut();
+});
+
+/* =====================================
+   SESSION CHANGES
+===================================== */
+
+let inRecovery = false;
+
+supabaseClient.auth.onAuthStateChange((event, session) => {
+  currentUser = session?.user || null;
+
+  if (event === "PASSWORD_RECOVERY") {
+    inRecovery = true;
+    authPanel.classList.add("hidden");
+    profilePanel.classList.add("hidden");
+    recoveryPanel.classList.remove("hidden");
+    return;
+  }
+
+  if (event === "SIGNED_OUT") {
+    inRecovery = false;
+    showLoggedOut();
+    return;
+  }
+
+  if (currentUser && !inRecovery) {
+    // Run outside the callback so Supabase calls do not lock up
+    setTimeout(() => loadProfile(currentUser), 0);
+  }
+});
+</script>
+</body>
+</html>
