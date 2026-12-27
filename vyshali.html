@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VYSHALI | ANROS EDITS</title>
+<style>
+body{margin:0;background:#080808;color:#fff;font-family:Arial,sans-serif;text-align:center;padding:16px}
+a{color:#ff2348;text-decoration:none;font-weight:700}
+canvas{width:100%;max-width:340px}
+.row{align-items:start;display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:700px;margin:auto}
+.reel{position:relative;overflow:hidden;background:#fff;border-radius:8px}
+.reel iframe{position:absolute;top:0;left:0;width:340px;height:640px;border:0;transform-origin:0 0}
+pre{max-width:700px;margin:12px auto;padding:14px;text-align:left;background:#141414;border:1px solid #292929;border-radius:8px;overflow-x:auto;font-size:12px}
+.run{max-width:100%;background:#ff2348;color:#fff;border:0;border-radius:7px;padding:12px 28px;font-weight:700}
+</style>
+</head>
+<body>
+<a href="index.html">&larr; ANROS EDITS</a>
+<h1>VYSHALI</h1>
+<p><button id="run" type="button" style="background:#ff2348;color:#fff;border:0;border-radius:7px;padding:12px 28px;font-weight:700">&#9654; RUN</button></p>
+<canvas id="heart" width="340" height="300"></canvas>
+<pre><code>import turtle, math, random
+
+screen = turtle.Screen()
+screen.bgcolor(&quot;black&quot;)
+pen = turtle.Turtle()
+pen.speed(0)
+pen.hideturtle()
+colors = [&quot;red&quot;, &quot;pink&quot;, &quot;magenta&quot;, &quot;orange&quot;,
+          &quot;yellow&quot;, &quot;cyan&quot;, &quot;violet&quot;, &quot;white&quot;]
+
+for i in range(120):
+    t = i * 2 * math.pi / 120
+    x = 16 * math.sin(t) ** 3
+    y = (13 * math.cos(t) - 5 * math.cos(2*t)
+         - 2 * math.cos(3*t) - math.cos(4*t))
+    pen.penup()
+    pen.goto(x * 15, y * 15)
+    pen.pendown()
+    pen.color(random.choice(colors))
+    for j in range(6):
+        pen.forward(12)
+        pen.left(120 if j % 2 == 0 else -120)
+
+turtle.done()</code></pre>
+<div class="row"><div><h3>Programmer's flowers</h3><p>by yzn_all</p><p><button class="run" type="button" data-reel="DhCXpo8tAAj">&#9654; RUN</button></p><div class="reel" hidden></div></div><div><h3>Flower bouquet with butterfly</h3><p>by animate.py</p><p><button class="run" type="button" data-reel="DbJOymGK4hH">&#9654; RUN</button></p><div class="reel" hidden></div></div></div>
+<script>
+const c = document.getElementById("heart").getContext("2d");
+let n = 0;
+const colors = ["red","pink","magenta","orange","yellow","cyan","violet","white"];
+let timer;
+document.getElementById("run").onclick = () => {
+clearInterval(timer);
+c.clearRect(0, 0, 340, 300);
+n = 0;
+timer = setInterval(() => {
+  const t = n * 2 * Math.PI / 120;
+  let x = 170 + 16 * Math.sin(t) ** 3 * 9;
+  let y = 140 - (13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) * 9;
+  let dir = 0;
+  c.strokeStyle = colors[Math.floor(Math.random() * colors.length)];
+  c.beginPath();
+  c.moveTo(x, y);
+  for (let j = 0; j < 6; j++) {
+    x += 9 * Math.cos(dir);
+    y -= 9 * Math.sin(dir);
+    c.lineTo(x, y);
+    dir += (j % 2 === 0 ? 1 : -1) * 2 * Math.PI / 3;
+  }
+  c.stroke();
+  if (++n === 120) clearInterval(timer);
+}, 40);
+};
+document.querySelectorAll("[data-reel]").forEach(btn => btn.onclick = () => {
+  document.querySelectorAll(".reel").forEach(r => { r.hidden = true; r.innerHTML = ""; });
+  const box = btn.parentElement.nextElementSibling;
+  box.innerHTML = '<iframe src="https://www.instagram.com/reel/' + btn.dataset.reel + '/embed" title="Instagram reel" scrolling="no"></iframe>';
+  box.hidden = false;
+  fit();
+});
+function fit() {
+  document.querySelectorAll(".reel").forEach(r => {
+    const k = r.clientWidth / 340;
+    r.style.height = 640 * k + "px";
+    if (r.firstChild) r.firstChild.style.transform = "scale(" + k + ")";
+  });
+}
+addEventListener("resize", fit);
+fit();
+</script>
+</body>
+</html>
