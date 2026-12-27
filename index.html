@@ -6,9 +6,7 @@
 <meta name="theme-color" content="#080808">
 <title>ANROS EDITS | Music & Film Edits</title>
 <meta name="description" content="ANROS EDITS - Discover film songs, music edits and cinematic videos.">
-
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
 <style>
 :root {
   --bg:#080808;
@@ -18,7 +16,6 @@
   --muted:#aaa;
   --border:#292929;
 }
-
 * {box-sizing:border-box;margin:0;padding:0}
 html {scroll-behavior:smooth}
 body {
@@ -29,7 +26,6 @@ body {
 }
 a {color:inherit;text-decoration:none}
 button {font-family:inherit;cursor:pointer}
-
 header {
   position:sticky;
   top:0;
@@ -71,7 +67,6 @@ header {
   border:0;
   font-size:25px;
 }
-
 .hero {
   min-height:510px;
   display:flex;
@@ -122,7 +117,6 @@ header {
 }
 .btn:hover {transform:translateY(-2px);opacity:.9}
 .btn-outline {background:transparent;color:var(--red)}
-
 section {padding:75px 20px}
 .container {max-width:1100px;margin:auto}
 .section-title {
@@ -132,7 +126,6 @@ section {padding:75px 20px}
 }
 .section-title span {color:var(--red)}
 .section-desc {color:var(--muted);margin-bottom:30px}
-
 .cards {
   display:grid;
   grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
@@ -149,7 +142,6 @@ section {padding:75px 20px}
 .card-icon {font-size:32px;margin-bottom:12px}
 .card h3 {margin-bottom:8px}
 .card p {color:var(--muted);font-size:14px}
-
 .video-box {
   border:1px solid var(--border);
   border-radius:12px;
@@ -162,7 +154,6 @@ section {padding:75px 20px}
   display:block;
   border:0;
 }
-
 .about-box {
   background:var(--card);
   border:1px solid var(--border);
@@ -170,7 +161,6 @@ section {padding:75px 20px}
   border-radius:12px;
 }
 .about-box p {color:var(--muted);margin-top:10px}
-
 .contact-grid {
   display:grid;
   grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
@@ -184,7 +174,6 @@ section {padding:75px 20px}
 }
 .contact-item p {color:var(--muted);font-size:13px}
 .contact-item a {color:var(--red);font-weight:600}
-
 #account {background:#0d0d0d}
 .auth-card {
   max-width:480px;
@@ -217,7 +206,6 @@ section {padding:75px 20px}
   font-weight:700;
 }
 .tab.active {background:var(--red);border-color:var(--red)}
-
 .field {margin-bottom:15px}
 .field label {
   display:block;
@@ -267,7 +255,6 @@ section {padding:75px 20px}
 }
 .message.success {display:block;background:#12321f;color:#9df0b7}
 .message.error {display:block;background:#39151c;color:#ff9aaa}
-
 .profile-box {text-align:center}
 .avatar {
   width:65px;height:65px;
@@ -282,14 +269,12 @@ section {padding:75px 20px}
 .profile-actions {display:flex;gap:10px;margin-top:20px}
 .profile-actions button {flex:1}
 .hidden {display:none!important}
-
 .privacy-note {
   font-size:11px;
   color:#888;
   margin-top:15px;
   text-align:center;
 }
-
 footer {
   padding:25px 20px;
   text-align:center;
@@ -298,7 +283,6 @@ footer {
   font-size:12px;
 }
 footer span {color:var(--red)}
-
 @media(max-width:700px) {
   .menu-btn {display:block}
   .nav-links {
@@ -317,9 +301,7 @@ footer span {color:var(--red)}
 }
 </style>
 </head>
-
 <body>
-
 <header>
   <nav class="nav">
     <a href="#home" class="logo">ANROS<span> EDITS</span></a>
@@ -334,7 +316,6 @@ footer span {color:var(--red)}
     </div>
   </nav>
 </header>
-
 <main>
 <section class="hero" id="home">
   <div class="hero-content">
@@ -347,7 +328,6 @@ footer span {color:var(--red)}
     </div>
   </div>
 </section>
-
 <section id="content">
   <div class="container">
     <h2 class="section-title">OUR <span>CONTENT</span></h2>
@@ -371,7 +351,6 @@ footer span {color:var(--red)}
     </div>
   </div>
 </section>
-
 <section id="videos">
   <div class="container">
     <h2 class="section-title">LATEST <span>VIDEOS</span></h2>
@@ -390,7 +369,6 @@ footer span {color:var(--red)}
     </div>
   </div>
 </section>
-
 <section id="about">
   <div class="container">
     <h2 class="section-title">ABOUT <span>US</span></h2>
@@ -400,7 +378,6 @@ footer span {color:var(--red)}
     </div>
   </div>
 </section>
-
 <section id="contact">
   <div class="container">
     <h2 class="section-title">CONTACT <span>US</span></h2>
@@ -424,42 +401,34 @@ footer span {color:var(--red)}
     </div>
   </div>
 </section>
-
 <section id="account">
   <div class="container">
     <div class="auth-card">
       <h2>ANROS ACCOUNT</h2>
       <p class="auth-subtitle">Create an account or sign in to continue.</p>
-
       <div id="authPanel">
         <div class="tabs">
           <button class="tab active" id="loginTab" type="button">LOGIN</button>
           <button class="tab" id="signupTab" type="button">SIGN UP</button>
         </div>
-
         <form id="authForm">
           <div class="field hidden" id="nameField">
             <label for="fullName">Full name</label>
             <input id="fullName" type="text" maxlength="80" autocomplete="name" placeholder="Enter your name">
           </div>
-
           <div class="field">
             <label for="email">Email address</label>
             <input id="email" type="email" autocomplete="email" required placeholder="Enter your email">
           </div>
-
           <div class="field">
             <label for="password">Password</label>
             <input id="password" type="password" minlength="6" autocomplete="current-password" required placeholder="At least 6 characters">
           </div>
-
           <button class="forgot" id="forgotBtn" type="button">Forgot password?</button>
           <button class="submit-btn" id="authSubmit" type="submit">LOGIN</button>
         </form>
-
         <div id="authMessage" class="message" role="status" aria-live="polite"></div>
       </div>
-
       <div id="recoveryPanel" class="hidden">
         <h3>Choose a new password</h3>
         <p class="auth-subtitle">Enter your new password below.</p>
@@ -472,7 +441,6 @@ footer span {color:var(--red)}
         </form>
         <div id="recoveryMessage" class="message" role="status"></div>
       </div>
-
       <div id="profilePanel" class="profile-box hidden">
         <div class="avatar">A</div>
         <h3 id="profileName">Welcome</h3>
@@ -482,124 +450,73 @@ footer span {color:var(--red)}
         </div>
         <div id="profileMessage" class="message" role="status"></div>
       </div>
-
       <p class="privacy-note">Your account details are used to provide login and profile services. Never share your password with anyone.</p>
     </div>
   </div>
 </section>
 </main>
-
 <footer>
   © <span id="year"></span> ANROS EDITS. All rights reserved.
 </footer>
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <script>
-/* =====================================
-   SUPABASE CONFIGURATION
-===================================== */
-
 const SUPABASE_URL = "https://sqeyryufndjougnoolaj.supabase.co";
-
 const SUPABASE_KEY = "sb_publishable__gj74_mTP5RWog1nc1PUTw_yeEVLXLB";
-
 const supabaseClient = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_KEY
 );
-
-/* =====================================
-   WEBSITE NAVIGATION
-===================================== */
-
 document.getElementById("year").textContent =
   new Date().getFullYear();
-
 const menuBtn = document.getElementById("menuBtn");
 const navLinks = document.getElementById("navLinks");
-
 menuBtn.addEventListener("click", () => {
   navLinks.classList.toggle("show");
 });
-
 navLinks.querySelectorAll("a").forEach(link => {
   link.addEventListener("click", () => {
     navLinks.classList.remove("show");
   });
 });
-
-/* =====================================
-   AUTH ELEMENTS
-===================================== */
-
 const authPanel = document.getElementById("authPanel");
 const profilePanel = document.getElementById("profilePanel");
 const recoveryPanel = document.getElementById("recoveryPanel");
-
 const loginTab = document.getElementById("loginTab");
 const signupTab = document.getElementById("signupTab");
-
 const nameField = document.getElementById("nameField");
 const fullNameInput = document.getElementById("fullName");
 const emailInput = document.getElementById("email");
 const passwordInput = document.getElementById("password");
-
 const authForm = document.getElementById("authForm");
 const authSubmit = document.getElementById("authSubmit");
 const authMessage = document.getElementById("authMessage");
-
 const forgotBtn = document.getElementById("forgotBtn");
 const logoutBtn = document.getElementById("logoutBtn");
-
 let currentMode = "login";
 let currentUser = null;
-
-/* =====================================
-   MESSAGE DISPLAY
-===================================== */
-
 function showMessage(element, message, type) {
   element.textContent = message;
   element.className = "message " + type;
 }
-
 function clearMessage(element) {
   element.textContent = "";
   element.className = "message";
 }
-
-/* =====================================
-   LOGIN / SIGNUP TABS
-===================================== */
-
 function setMode(mode) {
   currentMode = mode;
   clearMessage(authMessage);
-
   const isSignup = mode === "signup";
-
   nameField.classList.toggle("hidden", !isSignup);
   forgotBtn.classList.toggle("hidden", isSignup);
-
   loginTab.classList.toggle("active", !isSignup);
   signupTab.classList.toggle("active", isSignup);
-
   authSubmit.textContent = isSignup ? "CREATE ACCOUNT" : "LOGIN";
-
   passwordInput.autocomplete =
     isSignup ? "new-password" : "current-password";
-
   fullNameInput.required = isSignup;
 }
-
 loginTab.addEventListener("click", () => setMode("login"));
 signupTab.addEventListener("click", () => setMode("signup"));
-
-/* =====================================
-   RECORD LOGIN / LOGOUT EVENTS
-===================================== */
-
 async function recordEvent(userId, eventType) {
   const { error } = await supabaseClient
     .from("login_events")
@@ -607,62 +524,42 @@ async function recordEvent(userId, eventType) {
       user_id: userId,
       event_type: eventType
     });
-
   if (error) {
     console.error("Activity recording error:", error.message);
   }
 }
-
-/* =====================================
-   LOAD USER PROFILE
-===================================== */
-
 async function loadProfile(user) {
   const { data, error } = await supabaseClient
     .from("profiles")
     .select("full_name,email")
     .eq("id", user.id)
     .maybeSingle();
-
   if (error) {
     console.error("Profile loading error:", error.message);
   }
-
   const name =
     data?.full_name ||
     user.user_metadata?.full_name ||
     "ANROS User";
-
   document.getElementById("profileName").textContent = name;
   document.getElementById("profileEmail").textContent = user.email || "";
-
   profilePanel.classList.remove("hidden");
   authPanel.classList.add("hidden");
   recoveryPanel.classList.add("hidden");
 }
-
-/* =====================================
-   SIGNUP AND LOGIN
-===================================== */
-
 authForm.addEventListener("submit", async event => {
   event.preventDefault();
   clearMessage(authMessage);
-
   const email = emailInput.value.trim();
   const password = passwordInput.value;
-
   authSubmit.disabled = true;
   authSubmit.textContent = "PLEASE WAIT...";
-
   try {
     if (currentMode === "signup") {
       const fullName = fullNameInput.value.trim();
-
       if (!fullName) {
         throw new Error("Please enter your full name.");
       }
-
       const { data, error } = await supabaseClient.auth.signUp({
         email,
         password,
@@ -673,9 +570,7 @@ authForm.addEventListener("submit", async event => {
           }
         }
       });
-
       if (error) throw error;
-
       if (data.session) {
         showMessage(
           authMessage,
@@ -689,20 +584,16 @@ authForm.addEventListener("submit", async event => {
           "success"
         );
       }
-
     } else {
       const { data, error } =
         await supabaseClient.auth.signInWithPassword({
           email,
           password
         });
-
       if (error) throw error;
-
       if (data.user) {
         await recordEvent(data.user.id, "login");
         await loadProfile(data.user);
-
         showMessage(
           document.getElementById("profileMessage"),
           "You are logged in successfully!",
@@ -710,7 +601,6 @@ authForm.addEventListener("submit", async event => {
         );
       }
     }
-
   } catch (error) {
     showMessage(authMessage, error.message, "error");
   } finally {
@@ -719,14 +609,8 @@ authForm.addEventListener("submit", async event => {
       currentMode === "signup" ? "CREATE ACCOUNT" : "LOGIN";
   }
 });
-
-/* =====================================
-   FORGOT PASSWORD
-===================================== */
-
 forgotBtn.addEventListener("click", async () => {
   const email = emailInput.value.trim();
-
   if (!email) {
     showMessage(
       authMessage,
@@ -736,70 +620,49 @@ forgotBtn.addEventListener("click", async () => {
     emailInput.focus();
     return;
   }
-
   forgotBtn.disabled = true;
-
   try {
     const { error } =
       await supabaseClient.auth.resetPasswordForEmail(email, {
         redirectTo: window.location.href.split("#")[0]
       });
-
     if (error) throw error;
-
     showMessage(
       authMessage,
       "Password reset email sent. Check your inbox.",
       "success"
     );
-
   } catch (error) {
     showMessage(authMessage, error.message, "error");
   } finally {
     forgotBtn.disabled = false;
   }
 });
-
-/* =====================================
-   PASSWORD RECOVERY
-===================================== */
-
 document.getElementById("recoveryForm")
   .addEventListener("submit", async event => {
     event.preventDefault();
-
     const message = document.getElementById("recoveryMessage");
     const newPassword = document.getElementById("newPassword").value;
     clearMessage(message);
-
     const { error } = await supabaseClient.auth.updateUser({
       password: newPassword
     });
-
     if (error) {
       showMessage(message, error.message, "error");
     } else {
       showMessage(message, "Password updated successfully!", "success");
     }
   });
-
-/* =====================================
-   LOGOUT
-===================================== */
-
 function showLoggedOut() {
   profilePanel.classList.add("hidden");
   recoveryPanel.classList.add("hidden");
   authPanel.classList.remove("hidden");
 }
-
 logoutBtn.addEventListener("click", async () => {
   if (currentUser) {
     await recordEvent(currentUser.id, "logout");
   }
-
   const { error } = await supabaseClient.auth.signOut();
-
   if (error) {
     showMessage(
       document.getElementById("profileMessage"),
@@ -808,22 +671,14 @@ logoutBtn.addEventListener("click", async () => {
     );
     return;
   }
-
   currentUser = null;
   authForm.reset();
   setMode("login");
   showLoggedOut();
 });
-
-/* =====================================
-   SESSION CHANGES
-===================================== */
-
 let inRecovery = false;
-
 supabaseClient.auth.onAuthStateChange((event, session) => {
   currentUser = session?.user || null;
-
   if (event === "PASSWORD_RECOVERY") {
     inRecovery = true;
     authPanel.classList.add("hidden");
@@ -831,18 +686,14 @@ supabaseClient.auth.onAuthStateChange((event, session) => {
     recoveryPanel.classList.remove("hidden");
     return;
   }
-
   if (event === "SIGNED_OUT") {
     inRecovery = false;
     showLoggedOut();
     return;
   }
-
   if (currentUser && !inRecovery) {
-    // Run outside the callback so Supabase calls do not lock up
     setTimeout(() => loadProfile(currentUser), 0);
   }
 });
 </script>
 </body>
-</html>
