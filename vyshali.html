@@ -5,21 +5,28 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>VYSHALI | ANROS EDITS</title>
 <style>
-body{margin:0;background:#080808;color:#fff;font-family:Arial,sans-serif;text-align:center;padding:16px}
-a{color:#ff2348;text-decoration:none;font-weight:700}
-canvas{width:100%;max-width:340px}
-.row{align-items:start;display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:700px;margin:auto}
-.reel{position:relative;overflow:hidden;background:#fff;border-radius:8px}
-.reel iframe{position:absolute;top:0;left:0;width:340px;height:640px;border:0;transform-origin:0 0}
-pre{max-width:700px;margin:12px auto;padding:14px;text-align:left;background:#141414;border:1px solid #292929;border-radius:8px;overflow-x:auto;font-size:12px}
-.run{max-width:100%;background:#ff2348;color:#fff;border:0;border-radius:7px;padding:12px 28px;font-weight:700}
+  body{margin:0;background:#080808;color:#fff;font-family:Arial,sans-serif;text-align:center;padding:16px}
+  a{color:#ff2348;text-decoration:none;font-weight:700}
+  canvas.heart{width:100%;max-width:340px;display:block;margin:0 auto}
+  .row{align-items:start;display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:700px;margin:16px auto}
+  .card{background:#121212;border:1px solid #242424;border-radius:10px;padding:12px}
+  .card h3{margin:4px 0 2px;font-size:16px}
+  .card p{margin:4px 0 10px;color:#bbb;font-size:13px}
+  pre{max-width:700px;margin:12px auto;padding:14px;text-align:left;background:#141414;border:1px solid #292929;border-radius:8px;overflow-x:auto;font-size:12px}
+  .btn{background:#ff2348;color:#fff;border:0;border-radius:7px;padding:10px 20px;font-weight:700;cursor:pointer}
+  .btn.secondary{background:#262626;padding:6px 12px;font-size:12px;margin-left:6px}
+  .stage{margin-top:10px;background:#0b0b0b;border:1px solid #262626;border-radius:8px;overflow:hidden}
+  .stage canvas{width:100%;height:340px;display:block}
+  .stage-bar{display:flex;justify-content:space-between;align-items:center;padding:6px 10px;background:#141414;font-size:12px;color:#aaa}
+  @media (max-width:600px){.row{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <a href="index.html">&larr; ANROS EDITS</a>
 <h1>VYSHALI</h1>
-<p><button id="run" type="button" style="background:#ff2348;color:#fff;border:0;border-radius:7px;padding:12px 28px;font-weight:700">&#9654; RUN</button></p>
-<canvas id="heart" width="340" height="300"></canvas>
+<p><button id="run" class="btn" type="button">&#9654; RUN</button></p>
+<canvas id="heart" class="heart" width="340" height="300"></canvas>
+
 <pre><code>import turtle, math, random
 
 screen = turtle.Screen()
@@ -44,50 +51,268 @@ for i in range(120):
         pen.left(120 if j % 2 == 0 else -120)
 
 turtle.done()</code></pre>
-<div class="row"><div><h3>Programmer's flowers</h3><p>by yzn_all</p><p><button class="run" type="button" data-reel="DhCXpo8tAAj">&#9654; RUN</button></p><div class="reel" hidden></div></div><div><h3>Flower bouquet with butterfly</h3><p>by animate.py</p><p><button class="run" type="button" data-reel="DbJOymGK4hH">&#9654; RUN</button></p><div class="reel" hidden></div></div></div>
+
+<div class="row">
+  <div class="card">
+    <h3>Programmer's flowers</h3>
+    <p>by yzn_all</p>
+    <button class="btn" type="button" data-anim="bouquet">&#9654; RUN</button>
+    <div class="stage" data-stage="bouquet" hidden>
+      <canvas width="340" height="340"></canvas>
+      <div class="stage-bar">
+        <span>Voxel Bouquet (Local)</span>
+        <span>
+          <button class="btn secondary" type="button" data-replay="bouquet">Replay</button>
+          <button class="btn secondary" type="button" data-close="bouquet">Close</button>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Flower bouquet with butterfly</h3>
+    <p>by animate.py</p>
+    <button class="btn" type="button" data-anim="lotus">&#9654; RUN</button>
+    <div class="stage" data-stage="lotus" hidden>
+      <canvas width="340" height="340"></canvas>
+      <div class="stage-bar">
+        <span>Lotus, Vines &amp; Butterfly (Local)</span>
+        <span>
+          <button class="btn secondary" type="button" data-replay="lotus">Replay</button>
+          <button class="btn secondary" type="button" data-close="lotus">Close</button>
+        </span>
+      </div>
+    </div>
+  </div>
+</div>
+
 <script>
-const c = document.getElementById("heart").getContext("2d");
-let n = 0;
-const colors = ["red","pink","magenta","orange","yellow","cyan","violet","white"];
-let timer;
+// 1) Original heart-of-flowers animation
+const hCtx = document.getElementById("heart").getContext("2d");
+const heartColors = ["red","pink","magenta","orange","yellow","cyan","violet","white"];
+let heartTimer;
+
 document.getElementById("run").onclick = () => {
-clearInterval(timer);
-c.clearRect(0, 0, 340, 300);
-n = 0;
-timer = setInterval(() => {
-  const t = n * 2 * Math.PI / 120;
-  let x = 170 + 16 * Math.sin(t) ** 3 * 9;
-  let y = 140 - (13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) * 9;
-  let dir = 0;
-  c.strokeStyle = colors[Math.floor(Math.random() * colors.length)];
-  c.beginPath();
-  c.moveTo(x, y);
-  for (let j = 0; j < 6; j++) {
-    x += 9 * Math.cos(dir);
-    y -= 9 * Math.sin(dir);
-    c.lineTo(x, y);
-    dir += (j % 2 === 0 ? 1 : -1) * 2 * Math.PI / 3;
-  }
-  c.stroke();
-  if (++n === 120) clearInterval(timer);
-}, 40);
+  clearInterval(heartTimer);
+  hCtx.clearRect(0, 0, 340, 300);
+  let n = 0;
+  heartTimer = setInterval(() => {
+    const t = n * 2 * Math.PI / 120;
+    let x = 170 + 16 * Math.sin(t) ** 3 * 9;
+    let y = 140 - (13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) * 9;
+    let dir = 0;
+    hCtx.strokeStyle = heartColors[Math.floor(Math.random() * heartColors.length)];
+    hCtx.beginPath();
+    hCtx.moveTo(x, y);
+    for (let j = 0; j < 6; j++) {
+      x += 9 * Math.cos(dir);
+      y -= 9 * Math.sin(dir);
+      hCtx.lineTo(x, y);
+      dir += (j % 2 === 0 ? 1 : -1) * 2 * Math.PI / 3;
+    }
+    hCtx.stroke();
+    if (++n === 120) clearInterval(heartTimer);
+  }, 40);
 };
-document.querySelectorAll("[data-reel]").forEach(btn => btn.onclick = () => {
-  document.querySelectorAll(".reel").forEach(r => { r.hidden = true; r.innerHTML = ""; });
-  const box = btn.parentElement.nextElementSibling;
-  box.innerHTML = '<iframe src="https://www.instagram.com/reel/' + btn.dataset.reel + '/embed" title="Instagram reel" scrolling="no"></iframe>';
-  box.hidden = false;
-  fit();
-});
-function fit() {
-  document.querySelectorAll(".reel").forEach(r => {
-    const k = r.clientWidth / 340;
-    r.style.height = 640 * k + "px";
-    if (r.firstChild) r.firstChild.style.transform = "scale(" + k + ")";
-  });
+
+// 2) Local animation controller (no Instagram redirects)
+let rafId = null;
+let activeAnim = null;
+
+function stopAnim() {
+  if (rafId) cancelAnimationFrame(rafId);
+  rafId = null;
+  activeAnim = null;
 }
-addEventListener("resize", fit);
-fit();
+
+function openStage(name) {
+  document.querySelectorAll(".stage").forEach(s => { s.hidden = true; });
+  const stage = document.querySelector(`[data-stage="${name}"]`);
+  stage.hidden = false;
+  stopAnim();
+  activeAnim = name;
+  const canvas = stage.querySelector("canvas");
+  if (name === "bouquet") runBouquet(canvas);
+  if (name === "lotus") runLotusButterfly(canvas);
+}
+
+document.querySelectorAll("[data-anim]").forEach(btn => {
+  btn.onclick = () => openStage(btn.dataset.anim);
+});
+document.querySelectorAll("[data-replay]").forEach(btn => {
+  btn.onclick = () => openStage(btn.dataset.replay);
+});
+document.querySelectorAll("[data-close]").forEach(btn => {
+  btn.onclick = () => {
+    stopAnim();
+    document.querySelector(`[data-stage="${btn.dataset.close}"]`).hidden = true;
+  };
+});
+
+// Animation A: Voxel / point-cloud bouquet assembling from scattered particles
+function runBouquet(canvas) {
+  const ctx = canvas.getContext("2d");
+  const W = canvas.width, H = canvas.height;
+  const particles = [];
+  const palette = ["#f48fb1", "#f06292", "#ec407a", "#fce4ec", "#81c784", "#4db6ac", "#8d6e63", "#d7ccc8"];
+
+  // Build target voxel points (wrap + stems + blossoms)
+  for (let i = 0; i < 650; i++) {
+    let tx, ty, color, size = 4;
+    const r = Math.random();
+    if (r < 0.28) {
+      // Craft-paper cone bouquet wrap
+      const u = Math.random();
+      const spread = 24 + u * 86;
+      tx = W / 2 + (Math.random() - 0.5) * spread * 2;
+      ty = 185 + u * 125;
+      color = Math.random() < 0.5 ? "#bcaaa4" : "#8d6e63";
+      size = 5;
+    } else if (r < 0.42) {
+      // Stems & greenery
+      tx = W / 2 + (Math.random() - 0.5) * 90;
+      ty = 145 + Math.random() * 85;
+      color = Math.random() < 0.6 ? "#43a047" : "#2e7d32";
+      size = 4;
+    } else {
+      // Flower clusters
+      const centers = [
+        [W / 2, 115, 42], [W / 2 - 48, 135, 32], [W / 2 + 48, 135, 32],
+        [W / 2 - 26, 92, 28], [W / 2 + 26, 92, 28], [W / 2, 152, 30]
+      ];
+      const c = centers[Math.floor(Math.random() * centers.length)];
+      const ang = Math.random() * Math.PI * 2;
+      const rad = Math.sqrt(Math.random()) * c[2];
+      tx = c[0] + Math.cos(ang) * rad;
+      ty = c[1] + Math.sin(ang) * rad * 0.85;
+      color = palette[Math.floor(Math.random() * 5)];
+      size = 4 + (Math.random() < 0.35 ? 2 : 0);
+    }
+    particles.push({
+      x: Math.random() * W,
+      y: Math.random() * H,
+      tx, ty, color, size,
+      delay: Math.random() * 0.45
+    });
+  }
+
+  const start = performance.now();
+  function frame(now) {
+    if (activeAnim !== "bouquet") return;
+    const t = (now - start) / 1000;
+    ctx.fillStyle = "#0b0b0b";
+    ctx.fillRect(0, 0, W, H);
+
+    const sway = Math.sin(t * 1.6) * 4;
+    for (const p of particles) {
+      const pProg = Math.max(0, Math.min(1, (t - p.delay) / 1.4));
+      const ease = 1 - Math.pow(1 - pProg, 3);
+      const x = p.x + (p.tx - p.x) * ease + sway * (1 - p.ty / H) * ease;
+      const y = p.y + (p.ty - p.y) * ease;
+      ctx.fillStyle = p.color;
+      ctx.fillRect(Math.round(x), Math.round(y), p.size, p.size);
+    }
+    rafId = requestAnimationFrame(frame);
+  }
+  rafId = requestAnimationFrame(frame);
+}
+
+// Animation B: Glowing golden vines + blooming lotus + fluttering butterfly
+function runLotusButterfly(canvas) {
+  const ctx = canvas.getContext("2d");
+  const W = canvas.width, H = canvas.height;
+  const cx = W / 2, cy = H * 0.58;
+  const start = performance.now();
+
+  function drawVine(side, progress) {
+    ctx.save();
+    ctx.strokeStyle = "#f5b041";
+    ctx.shadowColor = "#ff9800";
+    ctx.shadowBlur = 14;
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    const steps = Math.floor(60 * progress);
+    for (let i = 0; i <= steps; i++) {
+      const u = i / 60;
+      const x = cx + side * (145 * (1 - u * 0.72) + Math.sin(u * 9) * 10);
+      const y = cy + 65 - u * 155 + Math.cos(u * 6) * 12;
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawLotus(bloom) {
+    ctx.save();
+    ctx.translate(cx, cy + 12);
+    const layers = [
+      { count: 10, len: 68, wid: 18, color: "#ff7eb6", alpha: 0.75 },
+      { count: 8,  len: 54, wid: 15, color: "#ffb3d9", alpha: 0.85 },
+      { count: 6,  len: 38, wid: 12, color: "#fff0f6", alpha: 0.95 }
+    ];
+    for (const layer of layers) {
+      for (let i = 0; i < layer.count; i++) {
+        const angle = ((i - (layer.count - 1) / 2) * 0.28) * bloom - Math.PI / 2;
+        ctx.save();
+        ctx.rotate(angle + Math.PI / 2);
+        ctx.globalAlpha = layer.alpha * Math.min(1, bloom * 1.4);
+        const grad = ctx.createLinearGradient(0, 0, 0, -layer.len * bloom);
+        grad.addColorStop(0, "#ff4081");
+        grad.addColorStop(1, layer.color);
+        ctx.fillStyle = grad;
+        ctx.shadowColor = "#ff80ab";
+        ctx.shadowBlur = 14;
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.quadraticCurveTo(layer.wid, -layer.len * 0.55 * bloom, 0, -layer.len * bloom);
+        ctx.quadraticCurveTo(-layer.wid, -layer.len * 0.55 * bloom, 0, 0);
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+    ctx.restore();
+  }
+
+  function drawButterfly(t) {
+    const bx = cx + Math.cos(t * 1.1) * 85;
+    const by = cy - 75 + Math.sin(t * 2.2) * 26;
+    const flap = 0.35 + 0.65 * Math.abs(Math.sin(t * 10));
+    ctx.save();
+    ctx.translate(bx, by);
+    ctx.rotate(Math.cos(t * 1.1) * 0.35);
+    ctx.fillStyle = "#ffd54f";
+    ctx.shadowColor = "#ffca28";
+    ctx.shadowBlur = 10;
+
+    // Left & right wings
+    for (const dir of [-1, 1]) {
+      ctx.beginPath();
+      ctx.ellipse(dir * 10 * flap, -4, 11 * flap, 7, dir * -0.4, 0, Math.PI * 2);
+      ctx.ellipse(dir * 8 * flap, 5, 8 * flap, 5, dir * 0.4, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.fillStyle = "#fff";
+    ctx.fillRect(-1.5, -8, 3, 16);
+    ctx.restore();
+  }
+
+  function frame(now) {
+    if (activeAnim !== "lotus") return;
+    const t = (now - start) / 1000;
+    ctx.fillStyle = "#131b21";
+    ctx.fillRect(0, 0, W, H);
+
+    const vineProg = Math.min(1, t / 1.4);
+    const bloom = Math.max(0, Math.min(1, (t - 0.8) / 1.8));
+    drawVine(-1, vineProg);
+    drawVine(1, vineProg);
+    if (bloom > 0) drawLotus(bloom);
+    if (t > 1.2) drawButterfly(t);
+
+    rafId = requestAnimationFrame(frame);
+  }
+  rafId = requestAnimationFrame(frame);
+}
 </script>
 </body>
 </html>
